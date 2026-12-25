@@ -1,27 +1,61 @@
-# Expense Splitter 
+# Expense Splitter
 
-A full-stack web app for splitting shared expenses in IIT-R hostel life—a clean, practical Splitwise made for your room, mess table, trip, or club event. Users can create groups, log expenses with equal, exact amount, or percentage splits, track live balances of who owes whom, and get a Settle-Up plan that minimizes the total number of payments needed.
+A full-stack web app for splitting shared expenses in IIT-R hostel life: rooms, mess tables, trips and club events. Users create groups, log expenses, track who owes whom and settle up in as few payments as practical.
 
+**Contributor:** Khushi Agarwal ([@sskhushiag-iitr](https://github.com/sskhushiag-iitr))
+
+## Features
+
+- User signup and login
+- Group creation and member management
+- Equal, exact-amount and percentage splits
+- Expense history with edit and delete
+- Live group balances
+- Settle-Up plan with recorded settlements
 
 ## Tech Stack
+
 - **Frontend:** React (JavaScript)
 - **Backend:** Node.js, Express
 - **Database:** MySQL
-- Or any other techstack that you may be comfortable with
 
-## 4-Week Roadmap (Learn + Build)
-- **Week 1 — Web & Database Basics:** Learn the stack, design the 4 core tables (`users`, `groups`, `expenses`, `splits`), and build basic login/signup + creating a group saved to the database.
-- **Week 2 — Expense Tracking (Core MVP):** Build the "Add Expense" form supporting Equal, Exact, and Percentage splits (storing amounts in integer paise to avoid rounding errors), plus group expense history and edit/delete.
-- **Week 3 — Settle-Up Plan & UI:** Implement the Settle-Up logic that reduces group debts into the fewest possible transfers, add a "Record Settlement" button, and build a clean, mobile-friendly UI.
-- **Week 4 — Testing, Stretch & Demo:** Test with 3–4 friends on real hostel/trip bills, fix edge cases, deploy live, and record a 2-minute demo video. *(Optional stretch: UPI payment links or CSV export.)*
+## Proposed Approach
 
-## How to Get Started & Contribute
-1. **Fork** this repository to your own GitHub account.
-2. Open an **initial Pull Request (PR) against `main`** containing just a `README.md` (with your brief plan/proposed approach—it doesn't need to be final yet).
-3. Once your initial PR is submitted, a separate branch named after your **GitHub username** will be created in this repository, and your PR will be redirected to that branch.
-4. For all subsequent work, submit PRs targeting **your own branch** (not `main`) with small, clear commits.
+### Data model
+
+- `users`: account details
+- `groups`: group information
+- `group_members`: which users belong to which group
+- `expenses`: payer, amount, description and split type
+- `splits`: each member’s share of an expense
+- `settlements`: recorded repayments
+
+### Money handling
+
+All amounts are stored as integer paise. Any remainder from a split is distributed one paisa at a time, so shares always add up to the total.
+
+### Settle-Up logic
+
+1. Compute each member’s net balance from expenses and settlements.
+2. Match the largest debtor with the largest creditor.
+3. Transfer the smaller of the two amounts and repeat until all balances are zero.
+
+This greedy method needs at most *n − 1* payments for *n* members. It keeps the number of payments low, though it is not guaranteed to be the minimum in every case.
+
+## 4-Week Roadmap
+
+| Week | Focus | Outcome |
+|---|---|---|
+| 1 | Foundation | Database schema, login/signup, group creation |
+| 2 | Expense tracking | All three split types, history, edit/delete |
+| 3 | Settlement and UI | Settle-Up plan, Record Settlement, mobile-friendly UI |
+| 4 | Testing and release | Testing with 3–4 friends, bug fixes, deployment, demo video |
+
+**Stretch goals:** UPI payment links, CSV export
 
 ## Deliverables
-- Deployed web app with user accounts, groups, and equal/exact/percentage splits
-- Working Settle-Up flow that minimizes payments and records settlements
-- Clean GitHub repository with `README.md`, short project notes (tools used, what broke, what you learned), and a 2-minute demo video
+
+- Deployed web app with accounts, groups and all split types
+- Working Settle-Up flow with recorded settlements
+- README and project notes (tools used, what broke, what I learned)
+- 2-minute demo video
